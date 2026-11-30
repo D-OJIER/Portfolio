@@ -32,6 +32,7 @@ export function GameProvider({ children }) {
   const [effects, setEffects] = useState([]);
   const [soundOn, setSoundOn] = useState(() => load('sound', false) === true);
   const [crtOn, setCrtOn] = useState(() => load('crt', true) !== false);
+  const [foesOn, setFoesOn] = useState(() => load('foes', true) !== false);
   const [secretTheme, setSecretTheme] = useState(() => load('secretTheme', false) === true);
   const [panelOpen, setPanelOpen] = useState(false);
 
@@ -44,6 +45,7 @@ export function GameProvider({ children }) {
       unlocked,
       soundOn,
       crtOn,
+      foesOn,
       stats: { popped: 0, themes: [], ...load('arcadeStats', {}) },
       sections: new Set(),
       projects: new Set(),
@@ -112,6 +114,7 @@ export function GameProvider({ children }) {
       },
 
       popCloud(x, y) {
+        window.dispatchEvent(new CustomEvent('arcade:pop', { detail: { x, y } }));
         playSound('pop');
         addEffect({ type: 'burst', x, y }, 800);
         addEffect({ type: 'popup', x, y, text: `+${POINTS.cloud}` }, 900);
@@ -156,13 +159,12 @@ export function GameProvider({ children }) {
         if (s.quotesRead.size >= WISDOM_COUNT) a.unlock('wanderer');
       },
 
-      pokeWanderer() {
-        a.unlock('fellow-traveller');
+      wandererEvent(id) {
+        a.unlock(id);
       },
 
-      rest() {
-        playSound('coin');
-        a.unlock('bonfire-lit');
+      pokeWanderer() {
+        a.unlock('fellow-traveller');
       },
 
       contactClick() {
@@ -178,6 +180,25 @@ export function GameProvider({ children }) {
           playSound('coin');
           a.unlock('sound-check');
         }
+      },
+
+      defeatFoe(x, y, by, both) {
+        addEffect({ type: 'burst', x, y }, 800);
+        addEffect({ type: 'popup', x, y, text: `+${POINTS.foe}` }, 900);
+        a.addScore(POINTS.foe);
+        s.stats.foes = (s.stats.foes ?? 0) + 1;
+        saveStats();
+        a.unlock('debugger');
+        if (s.stats.foes >= 10) a.unlock('exterminator');
+        if (both) a.unlock('team-up');
+        else if (by === 'wanderer') a.unlock('bodyguard');
+      },
+
+      toggleFoes() {
+        s.foesOn = !s.foesOn;
+        setFoesOn(s.foesOn);
+        save('foes', s.foesOn);
+        playSound('click');
       },
 
       toggleCrt() {
@@ -218,8 +239,8 @@ export function GameProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ actions, score, hiScore, unlocked, toasts, effects, soundOn, crtOn, secretTheme, panelOpen }),
-    [actions, score, hiScore, unlocked, toasts, effects, soundOn, crtOn, secretTheme, panelOpen],
+    () => ({ actions, score, hiScore, unlocked, toasts, effects, soundOn, crtOn, foesOn, secretTheme, panelOpen }),
+    [actions, score, hiScore, unlocked, toasts, effects, soundOn, crtOn, foesOn, secretTheme, panelOpen],
   );
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;

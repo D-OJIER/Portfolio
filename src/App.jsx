@@ -1,23 +1,27 @@
 import { useEffect, useRef } from 'react';
-import Header from './components/Header';
+import LeftRail from './components/layout/LeftRail';
+import RightRail from './components/layout/RightRail';
+import Floor from './components/layout/Floor';
+import FloorAnchor from './components/layout/FloorAnchor';
+import Roamer from './components/Roamer';
+import Villains from './components/Villains';
+import Interests from './components/sections/Interests';
+import OffDuty from './components/sections/OffDuty';
 import Clouds from './components/Clouds';
 import CustomCursor from './components/CustomCursor';
 import Hero from './components/sections/Hero';
 import Profile from './components/sections/Profile';
-import Expertise from './components/sections/Expertise';
 import Education from './components/sections/Education';
 import Skills from './components/sections/Skills';
 import Projects from './components/sections/Projects';
 import Contact from './components/sections/Contact';
 import StartScreen from './components/arcade/StartScreen';
-import Hud from './components/arcade/Hud';
 import Toasts from './components/arcade/Toasts';
 import AchievementsPanel from './components/arcade/AchievementsPanel';
 import FxLayer from './components/arcade/FxLayer';
 import CrtOverlay from './components/arcade/CrtOverlay';
 import Soapstone from './components/quotes/Soapstone';
 import Whisper from './components/quotes/Whisper';
-import Bonfire from './components/quotes/Bonfire';
 import { useTheme } from './hooks/useTheme';
 import { useKonami } from './hooks/useKonami';
 import { useSectionTracking } from './hooks/useInView';
@@ -46,35 +50,48 @@ export default function App() {
 
   return (
     <>
-      <Header appearance={appearance} applyTheme={applyTheme} />
+      <LeftRail appearance={appearance} applyTheme={applyTheme} />
+      <RightRail />
 
       <Clouds theme={appearance.theme} />
+      <div className="abyss" aria-hidden="true" />
+      <FloorAnchor />
 
-      <main id="mainContent">
-        <Hero />
-
-        <div className="theTopics">
-          <Soapstone slot="after-hero" />
-          <Profile />
-          <Soapstone slot="after-profile" />
-          <Expertise />
-          <Soapstone slot="after-expertise" />
-
-          <div className="two-column">
-            <Education />
+      <main id="mainContent" className="descent">
+        <div className="floors theTopics">
+          <Floor id="surface">
+            <Hero />
+            <Soapstone slot="after-hero" />
+          </Floor>
+          <Floor id="wanderer">
+            <Profile />
+            <Interests />
+            <Soapstone slot="after-profile" />
+          </Floor>
+          <Floor id="forge">
             <Skills />
-          </div>
-
-          <Soapstone slot="after-columns" />
-          <Projects />
-          <Soapstone slot="after-projects" />
-          <Contact />
-          <Bonfire />
+            <Soapstone slot="after-expertise" />
+          </Floor>
+          <Floor id="archive">
+            <Education />
+            <Soapstone slot="after-columns" />
+          </Floor>
+          <Floor id="quests">
+            <Projects />
+            <Soapstone slot="after-projects" />
+          </Floor>
+          <Floor id="camp">
+            <OffDuty />
+          </Floor>
+          <Floor id="summon">
+            <Contact />
+          </Floor>
         </div>
       </main>
 
+      <Villains />
+      <Roamer />
       <Whisper />
-      <Hud />
       <FxLayer />
       <Toasts />
       <AchievementsPanel />

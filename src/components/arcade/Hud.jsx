@@ -6,7 +6,7 @@ const pad = (n) => String(n).padStart(6, '0');
 
 // Bottom-left arcade HUD: score, hi-score and the arcade settings.
 export default function Hud() {
-  const { score, hiScore, unlocked, soundOn, crtOn, actions } = useGame();
+  const { score, hiScore, unlocked, soundOn, crtOn, foesOn, actions } = useGame();
 
   return (
     <div id="hud" className="hud">
@@ -30,6 +30,15 @@ export default function Hud() {
           aria-label="Sound effects"
         >
           SFX <span className={soundOn ? 'led on' : 'led'} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="hud-btn"
+          onClick={actions.toggleFoes}
+          aria-pressed={foesOn}
+          aria-label="Villains"
+        >
+          BUGS <span className={foesOn ? 'led on' : 'led'} aria-hidden="true" />
         </button>
         <button
           type="button"

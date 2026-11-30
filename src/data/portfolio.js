@@ -11,56 +11,143 @@ export const themes = [
   { id: 'synth', title: 'Secret synthwave theme', secret: true },
 ];
 
-// Waypoints on the header map (in page order).
-export const navLinks = [
-  { label: 'Profile', href: '#profile' },
-  { label: 'Skills', href: '#expertise' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
-  { label: 'Bonfire', href: '#bonfire' },
-];
 
 export const hero = {
   kicker: 'Player 1 · Ready',
   name: 'Alfred Reijo Philomin F',
-  subtitle: 'A Computer Science Engineering Student',
+  subtitle: 'Software Development Engineer',
 };
 
 export const profile = {
   title: 'Profile',
-  text: 'Aspiring Computer Science Engineer with a focus on Java and Full-Stack Development. Committed to solving complex engineering problems through innovative software solutions.',
+  text: 'Software Development Engineer with a focus on Java, Full-Stack and Mobile Development, now building AI-powered tools and automation. Committed to solving complex engineering problems through innovative software solutions.',
 };
 
-// `level` drives both the label and the bar fill (they used to disagree).
-export const expertise = {
-  title: 'Expertise',
-  items: [
-    { name: 'Full Stack Development', level: 70, glyph: 'stack' },
-    { name: 'Java', level: 95, glyph: 'java' },
-    { name: 'Mobile Development', level: 60, glyph: 'mobile' },
-    { name: 'Database Management', level: 85, glyph: 'database' },
-  ],
-};
 
+// Shown as a timeline on the Archive floor.
 export const education = {
   title: 'Education',
+  kicker: 'The road so far',
   items: [
-    { school: "ST. MARY'S ANGLO-INDIAN HSS", details: '2012-2022 | HSE - 87%' },
-    { school: 'LOYOLA-ICAM COLLEGE', details: '2022 - Present | CGPA: 8.0' },
+    { year: '2012', school: "ST. MARY'S ANGLO-INDIAN HSS", details: '2012-2022 | HSE - 87%', note: 'School' },
+    { year: '2022', school: 'LOYOLA-ICAM COLLEGE', details: '2022 - 2026 | CGPA: 8.0', note: 'Computer Science Engineering' },
+    { year: '2026', school: 'SOFTWARE DEVELOPMENT ENGINEER', details: 'Now', note: 'Building full-stack, mobile and AI tools', now: true },
   ],
 };
 
+// Skill inventory, one tab per group.
 export const skills = {
-  title: 'Technical Skills',
+  title: 'Inventory',
+  groups: [
+    {
+      id: 'technical',
+      label: 'Technical',
+      items: [
+        'Java',
+        'Python',
+        'C',
+        'DSA',
+        'HTML5',
+        'CSS3',
+        'JavaScript',
+        'React.js',
+        'React Native',
+        'Firebase Authentication',
+        'Firebase Realtime Database',
+        'Database Management',
+        'Responsive Web Design',
+        'Frontend Development',
+        'Full-Stack Development',
+        'Mobile Application Development',
+        'Git and GitHub',
+        'Figma',
+        'Visual Studio Code',
+      ],
+    },
+    {
+      id: 'development',
+      label: 'Development',
+      items: [
+        'UI/UX Implementation',
+        'Modular Component Development',
+        'Database Integration',
+        'API and Backend Integration',
+        'Application Navigation and State Management',
+        'Debugging and Troubleshooting',
+        'Cross-platform Application Development',
+        'Chrome Extension Development',
+      ],
+    },
+    {
+      id: 'ai',
+      label: 'AI & Emerging',
+      items: [
+        'AI-powered Application Development',
+        'AI Agent Concepts',
+        'Workflow Automation',
+        'AI-assisted Problem Solving',
+        'Product Prototyping',
+      ],
+    },
+    {
+      id: 'professional',
+      label: 'Professional',
+      items: [
+        'Problem-solving',
+        'Critical Thinking',
+        'Adaptability',
+        'Independent Learning',
+        'Creative Thinking',
+        'Team Collaboration',
+        'Technical Research',
+        'Project Planning',
+        'Mentoring and Knowledge Sharing',
+        'Analytical Thinking',
+      ],
+    },
+  ],
+};
+
+// Personal tastes, shown on the "Off Duty" floor. Films are from my notes.
+export const offDuty = {
+  title: 'Off Duty',
+  kicker: 'When the editor is closed',
   items: [
-    'Java',
-    'DSA',
-    'Full-Stack Development',
-    'React Native & React.js',
-    'Database Management',
-    'C',
-    'Version Control (Git)',
-    'Python',
+    { id: 'ride', title: 'Bike rides', art: 'bike', text: 'Open roads, wind and no notifications.' },
+    { id: 'travel', title: 'Travel', art: 'map', text: 'Exploring new places and taking the long way round.' },
+    {
+      id: 'films',
+      title: 'Films & series',
+      art: 'reel',
+      text: 'Crime sagas, slow-burn thrillers and folk horror.',
+    },
+    { id: 'music', title: 'Music', art: 'eq', text: 'A soundtrack for every build session.' },
+    { id: 'games', title: 'Gaming', art: 'pad', text: "Video games of every kind, and a soft spot for Warhammer 40K's Space Marines." },
+    { id: 'roms', title: 'Custom ROMs', art: 'phone', text: 'Unlocking bootloaders and flashing custom ROMs on Android.' },
+    { id: 'myth', title: 'Mythology', art: 'temple', text: 'Norse and Greek gods, old heroes and the stories behind them.' },
+  ],
+};
+
+export const interests = {
+  title: 'Side Quests',
+  kicker: 'Hobbies & interests',
+  items: [
+    'Technology and programming',
+    'Artificial Intelligence',
+    'Full-stack development',
+    'Android customization and custom ROMs',
+    'Gaming and video games',
+    'Movies and music',
+    'Bike riding',
+    'Travelling and exploring new places',
+    'Hackathons and innovation',
+    'Mentoring and knowledge sharing',
+    'Productivity and automation',
+    'Mythology',
+    'Problem-solving and creative thinking',
+    'App and software development',
+    'Exploring new technologies',
+    'Personal growth and self-improvement',
   ],
 };
 
