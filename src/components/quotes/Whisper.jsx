@@ -10,7 +10,7 @@ const between = ([min, max]) => min + Math.random() * (max - min);
 
 // Every so often a faint line drifts in near the bottom and fades away.
 export default function Whisper() {
-  const { panelOpen } = useGame();
+  const { panelOpen, actions } = useGame();
   const [quote, setQuote] = useState(null);
 
   useEffect(() => {
@@ -21,7 +21,9 @@ export default function Whisper() {
           schedule([5000, 10000]);
           return;
         }
-        setQuote(randomQuote());
+        const q = randomQuote();
+        actions.quoteRead(q.text);
+        setQuote(q);
         timer = setTimeout(() => {
           setQuote(null);
           schedule(NEXT_DELAY);

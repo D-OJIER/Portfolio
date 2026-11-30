@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import { GameProvider } from './game/GameContext';
+import { DescentProvider } from './hooks/useDescent';
 import { applyAppearanceToDocument, readSavedAppearance } from './hooks/useTheme';
 import './style.css';
 
@@ -12,7 +13,9 @@ applyAppearanceToDocument(readSavedAppearance());
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <GameProvider>
-      <App />
+      <DescentProvider>
+        <App />
+      </DescentProvider>
     </GameProvider>
   </StrictMode>,
 );

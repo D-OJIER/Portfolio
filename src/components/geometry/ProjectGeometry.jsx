@@ -86,7 +86,104 @@ function Hub() {
   );
 }
 
-const SHAPES = { handoff: Handoff, bays: Bays, hub: Hub };
+// Radar: a sweep finds blips (video / detection projects).
+function Radar() {
+  const blips = [
+    [150, 40],
+    [92, 78],
+    [140, 86],
+  ];
+  return (
+    <svg className="geo geo-radar" viewBox="0 0 240 120" aria-hidden="true">
+      {[18, 34, 50].map((r) => (
+        <circle key={r} className="geo-track" cx="120" cy="60" r={r} />
+      ))}
+      <line className="geo-track" x1="64" y1="60" x2="176" y2="60" />
+      <line className="geo-track" x1="120" y1="6" x2="120" y2="114" />
+      <path className="geo-sweep" d="M120 60 L120 8 A52 52 0 0 1 165 34 Z" />
+      {blips.map(([x, y], i) => (
+        <rect key={i} className="geo-blip" x={x - 3} y={y - 3} width="6" height="6" style={{ animationDelay: `${i * 0.9}s` }} />
+      ))}
+    </svg>
+  );
+}
+
+// Bars: a little dashboard with a trend line (analytics projects).
+function Bars() {
+  const heights = [30, 52, 40, 68, 58, 80, 72];
+  return (
+    <svg className="geo geo-bars" viewBox="0 0 240 120" aria-hidden="true">
+      <line className="geo-track" x1="40" y1="100" x2="200" y2="100" />
+      {heights.map((h, i) => (
+        <rect key={i} className="geo-bar" x={50 + i * 21} y={100 - h} width="13" height={h} style={{ animationDelay: `${i * 0.12}s` }} />
+      ))}
+      <polyline className="geo-trend" points={heights.map((h, i) => `${56 + i * 21},${92 - h}`).join(' ')} />
+    </svg>
+  );
+}
+
+// Ascend: a figure climbing steps that keep rising (growth / progression).
+function Ascend() {
+  return (
+    <svg className="geo geo-ascend" viewBox="0 0 240 120" aria-hidden="true">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} className={i === 4 ? 'geo-solid' : 'geo-step'} x={60 + i * 26} y={96 - i * 16} width="26" height={8 + i * 16} />
+      ))}
+      <rect className="geo-climber" x="64" y="80" width="10" height="12">
+        <animateMotion dur="3.2s" repeatCount="indefinite" path="M0 0 L26 -16 L52 -32 L78 -48 L104 -64" calcMode="discrete" keyTimes="0;0.2;0.4;0.6;0.8" />
+      </rect>
+      <polygon className="geo-star" points="190,14 194,22 202,22 196,28 198,36 190,31 182,36 184,28 178,22 186,22" />
+    </svg>
+  );
+}
+
+// Letters: a word grid where letters light up in turn (word games).
+function Letters() {
+  const word = 'ECHOES';
+  return (
+    <svg className="geo geo-letters" viewBox="0 0 240 120" aria-hidden="true">
+      {Array.from({ length: 4 }, (_, row) =>
+        Array.from({ length: 8 }, (_, col) => {
+          const lit = row === 1 && col > 0 && col <= word.length;
+          return (
+            <g key={`${row}-${col}`}>
+              <rect className={lit ? 'geo-cell lit' : 'geo-cell'} x={48 + col * 18} y={22 + row * 20} width="16" height="16" style={{ animationDelay: `${col * 0.18}s` }} />
+              {lit && (
+                <text className="geo-letter" x={56 + col * 18} y={34 + row * 20} textAnchor="middle" style={{ animationDelay: `${col * 0.18}s` }}>
+                  {word[col - 1]}
+                </text>
+              )}
+            </g>
+          );
+        }),
+      )}
+    </svg>
+  );
+}
+
+// Code: lines being typed with a blinking caret (everything else).
+function Code() {
+  const lines = [
+    [0, 60],
+    [12, 90],
+    [12, 50],
+    [24, 70],
+    [12, 40],
+    [0, 30],
+  ];
+  return (
+    <svg className="geo geo-code" viewBox="0 0 240 120" aria-hidden="true">
+      <rect className="geo-track" x="40" y="10" width="160" height="100" />
+      <text className="geo-brackets" x="50" y="26">{'</>'}</text>
+      {lines.map(([indent, w], i) => (
+        <rect key={i} className="geo-line" x={56 + indent} y={36 + i * 11} width={w} height="5" style={{ animationDelay: `${i * 0.35}s` }} />
+      ))}
+      <rect className="geo-caret" x="94" y="91" width="6" height="7" />
+    </svg>
+  );
+}
+
+const SHAPES = { handoff: Handoff, bays: Bays, hub: Hub, radar: Radar, bars: Bars, ascend: Ascend, letters: Letters, code: Code };
 
 export default function ProjectGeometry({ kind }) {
   const ref = useRef(null);

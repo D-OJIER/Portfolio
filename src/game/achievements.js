@@ -1,7 +1,7 @@
-export const SECTION_IDS = ['profile', 'expertise', 'education', 'skills', 'projects', 'contact'];
+export const SECTION_IDS = ['profile', 'interests', 'skills', 'education', 'projects', 'offduty', 'contact'];
 export const STANDARD_THEMES = ['gold', 'green', 'blue', 'red'];
 
-export const POINTS = { cloud: 100, achievement: 50 };
+export const POINTS = { cloud: 100, achievement: 50, foe: 150 };
 export const HIGH_ROLLER_SCORE = 2500;
 export const SPEEDRUN_MS = 15000;
 export const WISDOM_COUNT = 5;
@@ -33,7 +33,15 @@ export const ACHIEVEMENTS = [
   { id: 'button-masher', icon: '✱', title: 'Button Masher', desc: 'Clicked the logo 5 times in a row.' },
   { id: 'player-two', icon: '@', title: 'Player 2 Has Entered', desc: 'Opened a contact link.' },
   { id: 'fellow-traveller', icon: '✧', title: 'Fellow Traveller', desc: 'Poked the wanderer in the header.' },
-  { id: 'bonfire-lit', icon: '▲', title: 'Bonfire Lit', desc: 'Rested at the bonfire.' },
+  { id: 'startled', icon: '!', title: 'Startled', desc: 'Rushed at the wanderer and sent it running.' },
+  { id: 'night-watch', icon: 'z', title: 'Night Watch', desc: 'Let the wanderer fall asleep.' },
+  { id: 'inventory', icon: '▦', title: 'Inventory Check', desc: 'Opened every skill tab.' },
+  { id: 'air-mail', icon: '↗', title: 'Air Mail', desc: 'Picked up the wanderer and tossed it.' },
+  { id: 'debugger', icon: '✕', title: 'Debugger', desc: 'Squashed your first bug.' },
+  { id: 'exterminator', icon: '✕', title: 'Exterminator', desc: 'Squashed 10 bugs.' },
+  { id: 'bodyguard', icon: '♦', title: 'Bodyguard', desc: 'Watched the wanderer defeat a bug on its own.' },
+  { id: 'team-up', icon: '⚔', title: 'Team Up', desc: 'Took down a bug together with the wanderer.' },
+  { id: 'knocked-out', icon: '✚', title: 'Down, Not Out', desc: 'The wanderer got knocked out by a bug.' },
   {
     id: 'wanderer',
     icon: '◇',
